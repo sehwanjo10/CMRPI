@@ -31,7 +31,7 @@
 
         /* --- Layout --- */
         .container {
-            max-width: 800px;
+            max-width: 960px; /* 가로 폭을 800px에서 960px로 넓혔습니다. */
             margin: 4rem auto;
             padding: 2rem;
             box-sizing: border-box;
@@ -44,6 +44,7 @@
             box-shadow: var(--shadow);
             border: 1px solid var(--border-color);
             transition: all 0.3s ease;
+            position: relative;
         }
 
         /* --- Header --- */
@@ -125,7 +126,7 @@
             margin-top: 4rem;
         }
         .signature-date {
-            text-align: right;
+            text-align: right; /* 오른쪽 정렬은 유지하되, 내용을 수정하여 공간 확보 */
             font-weight: 500;
             margin-bottom: 2rem;
         }
@@ -147,32 +148,60 @@
             height: 60px; /* Signature space */
         }
         
-        /* --- Disclaimer --- */
-        .disclaimer {
-            margin-top: 3rem;
-            padding: 1.5rem;
-            background-color: #fffbe6;
-            border: 1px solid #ffe58f;
-            color: #8a6d3b;
+        /* --- Print Button --- */
+        .print-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
             border-radius: 8px;
-            font-size: 0.9rem;
-            text-align: center;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.2s;
         }
-        .disclaimer strong {
-            color: #8a6d3b;
+        .print-btn:hover {
+            background-color: #0056b3;
         }
 
-        /* --- Responsive Design --- */
+        /* --- Responsive & Print Design --- */
         @media (max-width: 768px) {
             .container {
                 margin: 1rem;
                 padding: 1rem;
+                max-width: 100%; /* 모바일에서는 폭을 꽉 채우도록 수정 */
             }
             .card {
                 padding: 1.5rem;
             }
             .header h1 {
                 font-size: 1.75rem;
+            }
+            .print-btn {
+                position: static;
+                width: 100%;
+                margin-bottom: 2rem;
+            }
+        }
+
+        @media print {
+            body {
+                background-color: #fff;
+            }
+            .container {
+                margin: 0;
+                padding: 0;
+                max-width: 100%;
+            }
+            .card {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+            }
+            .print-btn {
+                display: none;
             }
         }
     </style>
@@ -181,6 +210,7 @@
 
     <div class="container">
         <div class="card">
+            <button class="print-btn" onclick="window.print()">📄 인쇄하기</button>
             <header class="header">
                 <h1>회의 결과 확인 및 이행 서약서</h1>
                 <p>Confirmation of Meeting Resolutions and Pledge of Implementation</p>
@@ -201,7 +231,7 @@
                     <h2>제2조 (회의 결과의 특정 및 확인)</h2>
                     <ol>
                         <li>서약인들은 본 서약서에 별첨된 회의록(이하 "별첨 회의록")이 본 회의의 안건, 논의 과정, 그리고 최종 결정사항을 사실에 입각하여 정확하게 기술하고 있음을 확인하고 이에 동의한다.</li>
-                        <li>별첨 회의록은 본 서약서의 일부로서, 서약서와 동일한 효력을 갖는다.<br><strong>[별첨 #1] OOOO년 OO월 OO일자 검진사업기획팀 검진사업운영파트 회의록</strong></li>
+                        <li>별첨 회의록은 본 서약서의 일부로서, 서약서와 동일한 효력을 갖는다.<br><strong>[별첨 #1] ______년 ____월 ____일자 검진사업기획팀 검진사업운영파트 회의록</strong></li>
                     </ol>
                 </article>
                 
@@ -244,7 +274,7 @@
                 </article>
 
                 <section class="signature-section">
-                    <p class="signature-date"><strong>서약일: 202X년 XX월 XX일</strong></p>
+                    <p class="signature-date"><strong>서약일: </strong>&nbsp; ______년 ____월 ____일</p>
                     <p>본 서약서의 모든 내용을 숙독하고 이해하였으며, 이에 자발적인 의사로 동의하기에 아래와 같이 서명 또는 날인합니다.</p>
                     
                     <table class="signature-table">
@@ -285,29 +315,9 @@
                     </table>
                 </section>
                 
-                <footer class="disclaimer">
-                    <strong>⚠️ 최종 법률 자문 고지 (Disclaimer)</strong><br>
-                    본 서식은 법률적 효력을 극대화하기 위해 세심하게 작성되었으나, 실제 변호사가 제공하는 법률 자문과는 다릅니다. 본 서식의 실제 사용 전 반드시 법률 전문가의 검토를 받으시기 바랍니다.
-                </footer>
             </main>
         </div>
     </div>
 
-    <script>
-        // Simple script to add a subtle hover effect to articles
-        document.addEventListener('DOMContentLoaded', () => {
-            const sections = document.querySelectorAll('.section');
-            sections.forEach(section => {
-                section.style.transition = 'transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out';
-                section.addEventListener('mouseenter', () => {
-                    // Optional hover effect
-                    // section.style.transform = 'translateY(-2px)';
-                });
-                section.addEventListener('mouseleave', () => {
-                    // section.style.transform = 'translateY(0)';
-                });
-            });
-        });
-    </script>
 </body>
 </html>
